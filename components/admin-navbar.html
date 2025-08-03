@@ -1,0 +1,498 @@
+<!-- Admin Navigation Bar Component -->
+<nav class="navbar navbar-expand-lg admin-navbar fixed-top">
+    <div class="container-fluid">
+        <!-- Brand -->
+        <a class="navbar-brand admin-brand" href="admin-dashboard.html">
+            <i class="fas fa-shield-alt me-2"></i>
+            <span class="brand-text">EduHub Admin</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="collapse navbar-collapse" id="adminNavbar">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link admin-nav-link" href="admin-dashboard.html" data-page="dashboard">
+                        <i class="fas fa-chart-line me-1"></i>
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle admin-nav-link" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-users me-1"></i>
+                        User Management
+                    </a>
+                    <ul class="dropdown-menu admin-dropdown">
+                        <li><a class="dropdown-item" href="admin-users.html">
+                            <i class="fas fa-list me-2"></i>All Users
+                        </a></li>
+                        <li><a class="dropdown-item" href="admin-users.html?filter=students">
+                            <i class="fas fa-user-graduate me-2"></i>Students
+                        </a></li>
+                        <li><a class="dropdown-item" href="admin-users.html?filter=teachers">
+                            <i class="fas fa-chalkboard-teacher me-2"></i>Teachers
+                        </a></li>
+                        <li><a class="dropdown-item" href="admin-users.html?filter=admins">
+                            <i class="fas fa-user-shield me-2"></i>Admins
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="showCreateUserModal()">
+                            <i class="fas fa-plus me-2"></i>Add New User
+                        </a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle admin-nav-link" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-book me-1"></i>
+                        Course Management
+                    </a>
+                    <ul class="dropdown-menu admin-dropdown">
+                        <li><a class="dropdown-item" href="admin-courses.html">
+                            <i class="fas fa-list me-2"></i>All Courses
+                        </a></li>
+                        <li><a class="dropdown-item" href="admin-courses.html?filter=active">
+                            <i class="fas fa-check-circle me-2"></i>Active Courses
+                        </a></li>
+                        <li><a class="dropdown-item" href="admin-courses.html?filter=inactive">
+                            <i class="fas fa-times-circle me-2"></i>Inactive Courses
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="showCreateCourseModal()">
+                            <i class="fas fa-plus me-2"></i>Add New Course
+                        </a></li>
+                        <li><a class="dropdown-item" href="admin-courses.html?view=categories">
+                            <i class="fas fa-tags me-2"></i>Categories
+                        </a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle admin-nav-link" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-graduation-cap me-1"></i>
+                        Enrollments
+                    </a>
+                    <ul class="dropdown-menu admin-dropdown">
+                        <li><a class="dropdown-item" href="admin-enrollments.html">
+                            <i class="fas fa-list me-2"></i>All Enrollments
+                        </a></li>
+                        <li><a class="dropdown-item" href="admin-enrollments.html?status=active">
+                            <i class="fas fa-play-circle me-2"></i>Active
+                        </a></li>
+                        <li><a class="dropdown-item" href="admin-enrollments.html?status=completed">
+                            <i class="fas fa-check-circle me-2"></i>Completed
+                        </a></li>
+                        <li><a class="dropdown-item" href="admin-enrollments.html?status=dropped">
+                            <i class="fas fa-times-circle me-2"></i>Dropped
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="showCreateEnrollmentModal()">
+                            <i class="fas fa-plus me-2"></i>New Enrollment
+                        </a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle admin-nav-link" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-cog me-1"></i>
+                        System
+                    </a>
+                    <ul class="dropdown-menu admin-dropdown">
+                        <li><a class="dropdown-item" href="#" onclick="showSystemSettings()">
+                            <i class="fas fa-sliders-h me-2"></i>Settings
+                        </a></li>
+                        <li><a class="dropdown-item" href="#" onclick="showSystemLogs()">
+                            <i class="fas fa-file-alt me-2"></i>System Logs
+                        </a></li>
+                        <li><a class="dropdown-item" href="#" onclick="showBackupRestore()">
+                            <i class="fas fa-database me-2"></i>Backup & Restore
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="clearCache()">
+                            <i class="fas fa-broom me-2"></i>Clear Cache
+                        </a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Right Side Items -->
+            <ul class="navbar-nav">
+                <!-- Notifications -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link admin-nav-link position-relative" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-bell"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notificationCount">
+                            3
+                        </span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end admin-dropdown notification-dropdown">
+                        <li class="dropdown-header">
+                            <i class="fas fa-bell me-2"></i>Notifications
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item notification-item" href="#">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-user-plus text-success"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <div class="fw-bold">New User Registration</div>
+                                    <div class="small text-muted">John Doe registered as a student</div>
+                                    <div class="small text-muted">2 minutes ago</div>
+                                </div>
+                            </div>
+                        </a></li>
+                        <li><a class="dropdown-item notification-item" href="#">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-comments text-warning"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <div class="fw-bold">New Forum Post</div>
+                                    <div class="small text-muted">Question about React course</div>
+                                    <div class="small text-muted">15 minutes ago</div>
+                                </div>
+                            </div>
+                        </a></li>
+                        <li><a class="dropdown-item notification-item" href="#">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-graduation-cap text-info"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <div class="fw-bold">Course Completed</div>
+                                    <div class="small text-muted">Sarah completed Web Development</div>
+                                    <div class="small text-muted">1 hour ago</div>
+                                </div>
+                            </div>
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-center" href="#" onclick="viewAllNotifications()">
+                            View All Notifications
+                        </a></li>
+                    </ul>
+                </li>
+
+                <!-- Quick Actions -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link admin-nav-link" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-plus-circle"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end admin-dropdown">
+                        <li class="dropdown-header">Quick Actions</li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="showCreateUserModal()">
+                            <i class="fas fa-user-plus me-2"></i>Add User
+                        </a></li>
+                        <li><a class="dropdown-item" href="#" onclick="showCreateCourseModal()">
+                            <i class="fas fa-book me-2"></i>Add Course
+                        </a></li>
+                        <li><a class="dropdown-item" href="#" onclick="showCreateEnrollmentModal()">
+                            <i class="fas fa-graduation-cap me-2"></i>Add Enrollment
+                        </a></li>
+                        <li><a class="dropdown-item" href="#" onclick="showCreatePostModal()">
+                            <i class="fas fa-comments me-2"></i>Create Post
+                        </a></li>
+                    </ul>
+                </li>
+
+                <!-- Admin Profile -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle admin-nav-link d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                        <img src="https://via.placeholder.com/32x32/667eea/ffffff?text=A" class="rounded-circle me-2" alt="Admin" width="32" height="32">
+                        <span class="admin-name" id="adminProfileName">Admin</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end admin-dropdown">
+                        <li class="dropdown-header">
+                            <div class="d-flex align-items-center">
+                                <img src="https://via.placeholder.com/40x40/667eea/ffffff?text=A" class="rounded-circle me-2" alt="Admin" width="40" height="40">
+                                <div>
+                                    <div class="fw-bold" id="adminNameHeader">Admin User</div>
+                                    <div class="small text-muted" id="adminEmailHeader">admin@eduhub.com</div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="showAdminProfile()">
+                            <i class="fas fa-user me-2"></i>My Profile
+                        </a></li>
+                        <li><a class="dropdown-item" href="#" onclick="showAdminSettings()">
+                            <i class="fas fa-cog me-2"></i>Account Settings
+                        </a></li>
+                        <li><a class="dropdown-item" href="#" onclick="showActivityLog()">
+                            <i class="fas fa-history me-2"></i>Activity Log
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="index.html" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Admin Navbar Styles -->
+<style>
+.admin-navbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 0.5rem 0;
+    z-index: 1050;
+}
+
+.admin-brand {
+    color: white !important;
+    font-weight: bold;
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+.admin-brand:hover {
+    color: rgba(255,255,255,0.9) !important;
+}
+
+.brand-text {
+    background: linear-gradient(45deg, #ffffff, #f0f0f0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.admin-nav-link {
+    color: rgba(255,255,255,0.9) !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px;
+    margin: 0 2px;
+    transition: all 0.3s ease;
+}
+
+.admin-nav-link:hover {
+    color: white !important;
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-1px);
+}
+
+.admin-nav-link.active {
+    color: white !important;
+    background: rgba(255,255,255,0.2);
+}
+
+.admin-dropdown {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    padding: 0.5rem 0;
+    margin-top: 0.5rem;
+}
+
+.admin-dropdown .dropdown-item {
+    padding: 0.75rem 1.5rem;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    margin: 2px 8px;
+}
+
+.admin-dropdown .dropdown-item:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: translateX(5px);
+}
+
+.admin-dropdown .dropdown-header {
+    color: #667eea;
+    font-weight: bold;
+    padding: 0.75rem 1.5rem 0.5rem;
+}
+
+.notification-dropdown {
+    width: 350px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-item:hover {
+    background: #f8f9fa;
+    transform: none;
+}
+
+.navbar-toggler {
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.admin-name {
+    font-weight: 500;
+}
+
+@media (max-width: 991.98px) {
+    .admin-navbar {
+        padding: 0.75rem 0;
+    }
+    
+    .navbar-collapse {
+        background: rgba(255,255,255,0.1);
+        border-radius: 15px;
+        margin-top: 1rem;
+        padding: 1rem;
+    }
+}
+
+/* Active page highlighting */
+body[data-page="dashboard"] .admin-nav-link[data-page="dashboard"],
+body[data-page="users"] .admin-nav-link[data-page="users"],
+body[data-page="courses"] .admin-nav-link[data-page="courses"],
+body[data-page="enrollments"] .admin-nav-link[data-page="enrollments"],
+body[data-page="forum"] .admin-nav-link[data-page="forum"] {
+    background: rgba(255,255,255,0.2);
+    color: white !important;
+}
+</style>
+
+<!-- Admin Navbar JavaScript -->
+<script>
+// Initialize admin navbar
+document.addEventListener('DOMContentLoaded', function() {
+    initializeAdminNavbar();
+});
+
+function initializeAdminNavbar() {
+    // Set admin name from localStorage
+    const adminName = localStorage.getItem('userName') || 'Admin';
+    const adminEmail = localStorage.getItem('userEmail') || 'admin@eduhub.com';
+    
+    document.getElementById('adminProfileName').textContent = adminName;
+    document.getElementById('adminNameHeader').textContent = adminName;
+    document.getElementById('adminEmailHeader').textContent = adminEmail;
+    
+    // Set active page
+    setActivePage();
+    
+    // Load notifications
+    loadNotifications();
+}
+
+function setActivePage() {
+    const currentPage = window.location.pathname.split('/').pop();
+    const body = document.body;
+    
+    // Remove existing page data attributes
+    body.removeAttribute('data-page');
+    
+    // Set page data attribute based on current page
+    if (currentPage.includes('dashboard')) {
+        body.setAttribute('data-page', 'dashboard');
+    } else if (currentPage.includes('users')) {
+        body.setAttribute('data-page', 'users');
+    } else if (currentPage.includes('courses')) {
+        body.setAttribute('data-page', 'courses');
+    } else if (currentPage.includes('enrollments')) {
+        body.setAttribute('data-page', 'enrollments');
+    } else if (currentPage.includes('forum')) {
+        body.setAttribute('data-page', 'forum');
+    }
+}
+
+function loadNotifications() {
+    // This would typically load from an API
+    // For now, we'll just update the count
+    const notificationCount = 3; // This would come from API
+    document.getElementById('notificationCount').textContent = notificationCount;
+}
+
+// Quick action functions
+function showCreateUserModal() {
+    if (typeof window.showCreateUserModal === 'function') {
+        window.showCreateUserModal();
+    } else {
+        window.location.href = 'admin-users.html?action=create';
+    }
+}
+
+function showCreateCourseModal() {
+    if (typeof window.showCreateCourseModal === 'function') {
+        window.showCreateCourseModal();
+    } else {
+        window.location.href = 'admin-courses.html?action=create';
+    }
+}
+
+function showCreateEnrollmentModal() {
+    if (typeof window.showCreateEnrollmentModal === 'function') {
+        window.showCreateEnrollmentModal();
+    } else {
+        window.location.href = 'admin-enrollments.html?action=create';
+    }
+}
+
+function showCreatePostModal() {
+    if (typeof window.showCreatePostModal === 'function') {
+        window.showCreatePostModal();
+    } else {
+        window.location.href = 'admin-forum.html?action=create';
+    }
+}
+
+// System functions
+function showSystemSettings() {
+    alert('System Settings - Feature coming soon!');
+}
+
+function showSystemLogs() {
+    alert('System Logs - Feature coming soon!');
+}
+
+function showBackupRestore() {
+    alert('Backup & Restore - Feature coming soon!');
+}
+
+function clearCache() {
+    if (confirm('Are you sure you want to clear the cache?')) {
+        localStorage.removeItem('dashboardCache');
+        sessionStorage.clear();
+        alert('Cache cleared successfully!');
+        window.location.reload();
+    }
+}
+
+// Profile functions
+function showAdminProfile() {
+    alert('Admin Profile - Feature coming soon!');
+}
+
+function showAdminSettings() {
+    alert('Admin Settings - Feature coming soon!');
+}
+
+function showActivityLog() {
+    alert('Activity Log - Feature coming soon!');
+}
+
+function viewAllNotifications() {
+    alert('All Notifications - Feature coming soon!');
+}
+
+function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        localStorage.clear();
+        sessionStorage.clear();
+        window.location.href = 'index.html';
+    }
+}
+</script>

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About EduHub - Digital Learning Platform</title>
+    <style>
+        /* External CSS Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #667eea;
+        }
+
+        .nav-menu a.active {
+            color: #667eea;
+        }
+
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #667eea;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Main Content */
+        .container {
+            margin: 0 auto;
+
+        }
+
+        .main-content {
+        
+            padding: 6rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 0 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .card ul {
+            color: #666;
+            padding-left: 1.5rem;
+        }
+
+        .card li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Mission & Vision Section */
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .mission-card, .vision-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .vision-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+        }
+
+        .mission-icon, .vision-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .mission-card h3 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .vision-card h3 {
+            color: #11998e;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            animation: countUp 2s ease;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        .team-name {
+            color: #667eea;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .team-bio {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .contact-label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-value {
+            color: #666;
+        }
+
+        .contact-value a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .contact-value a:hover {
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            margin: 3rem 0;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.75rem;
+            top: 1.5rem;
+            width: 15px;
+            height: 15px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-year {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .content-grid,
+            .team-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-content {
+                margin: 80px 1rem 1rem 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .section {
+                padding: 0 1rem;
+            }
+
+            .timeline {
+                padding-left: 1rem;
+            }
+
+            .timeline-item {
+                margin-left: 1rem;
+            }
+
+            .timeline-item::before {
+                left: -1.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">EduHub</a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <!-- Logged out state -->
+                <div id="loggedOutButtons">
+                    <a href="login.html" class="btn btn-secondary">Login</a>
+                    <a href="register.html" class="btn btn-primary">Register</a>
+                </div>
+                <!-- Logged in state -->
+                <div id="loggedInButtons" style="display: none;">
+                    <span class="user-greeting">Welcome, <span class="user-name"></span>!</span>
+                    <a href="admin.html" class="btn btn-secondary" id="adminBtn" style="display: none;">Admin</a>
+                    <button class="btn btn-primary logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Hero Section -->
+            <div class="hero">
+                <h1>About EduHub</h1>
+                <p>Transforming digital education through innovative technology and community-driven learning experiences. We're building the future of online education, one student at a time.</p>
+            </div>
+
+            <!-- Mission & Vision Section -->
+            <div class="section">
+                <div class="mission-vision">
+                    <div class="mission-card">
+                        <div class="mission-icon">🎯</div>
+                        <h3>Our Mission</h3>
+                        <p>EduHub aims to transform online education by combining traditional teaching methods with real-world skills. We focus on quality, innovation, and accessibility to help learners succeed in their careers and build a stronger, more connected learning community.</p>
+                    </div>
+                    
+                    <div class="vision-card">
+                        <div class="vision-icon">🚀</div>
+                        <h3>Our Vision</h3>
+                        <p>To become the world's leading digital learning platform that empowers millions of learners globally, bridging the gap between education and industry needs while fostering a collaborative environment for continuous growth and innovation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="section">
+                <div class="stats-section">
+                    <h2>EduHub by the Numbers</h2>
+                    <p>Growing community of learners and educators making a difference</p>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="50000">0</div>
+                            <div class="stat-label">Active Students</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="500">0</div>
+                            <div class="stat-label">Expert Instructors</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="200">0</div>
+                            <div class="stat-label">Courses Available</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="95">0</div>
+                            <div class="stat-label">Success Rate %</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Features Section -->
+            <div class="section">
+                <h2 class="section-title">What Makes EduHub Special</h2>
+                <div class="content-grid">
+                    <div class="card">
+                        <h3><span class="card-icon">🎓</span>Interactive Learning</h3>
+                        <p>Engage with multimedia-based education featuring:</p>
+                        <ul>
+                            <li>Interactive quizzes and assessments</li>
+                            <li>Real-time coding exercises</li>
+                            <li>Virtual simulations and labs</li>
+                            <li>Peer-to-peer collaboration tools</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="card-icon">🌐</span>Learn Anywhere, Anytime</h3>
+                        <p>Flexible learning experience that adapts to your schedule:</p>
+                        <ul>
+                            <li>24/7 access to course materials</li>
+                            <li>Mobile-responsive platform</li>
+                            <li>Offline content download</li>
+                            <li>Progress synchronization across devices</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="card-icon">🔧</span>Industry-Ready Skills</h3>
+                        <p>Learn cutting-edge technical skills from industry professionals:</p>
+                        <ul>
+                            <li>Real-world project-based learning</li>
+                            <li>Latest technology frameworks</li>
+                            <li>Industry best practices</li>
+                            <li>Career-focused curriculum</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="card-icon">👥</span>Strong Community</h3>
+                        <p>Build connections in our vibrant learning community:</p>
+                        <ul>
+                            <li>Student-teacher interaction forums</li>
+                            <li>Peer mentorship programs</li>
+                            <li>Industry expert networking</li>
+                            <li>Collaborative project spaces</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="card-icon">📊</span>Progress Tracking</h3>
+                        <p>Monitor your learning journey with detailed analytics:</p>
+                        <ul>
+                            <li>Personalized learning dashboards</li>
+                            <li>Skill progression tracking</li>
+                            <li>Achievement badges and certificates</li>
+                            <li>Performance insights and recommendations</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="card-icon">🧠</span>Smart Assessments</h3>
+                        <p>Advanced assessment tools for effective learning:</p>
+                        <ul>
+                            <li>Adaptive testing algorithms</li>
+                            <li>Instant feedback mechanisms</li>
+                            <li>Comprehensive performance analytics</li>
+                            <li>Personalized improvement suggestions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Our Story/Timeline Section -->
+            <div class="section">
+                <h2 class="section-title">Our Journey</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2020</div>
+                        <div class="timeline-title">The Vision Begins</div>
+                        <div class="timeline-description">Founded with the mission to democratize quality education and bridge the gap between traditional learning and industry needs.</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2021</div>
+                        <div class="timeline-title">Platform Launch</div>
+                        <div class="timeline-description">Launched our first beta version with 10 courses and 1,000 students. Introduced interactive quizzes and community forums.</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2022</div>
+                        <div class="timeline-title">Rapid Growth</div>
+                        <div class="timeline-description">Expanded to 50+ courses and 10,000+ students. Partnered with industry experts and added certification programs.</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2023</div>
+                        <div class="timeline-title">Innovation & Recognition</div>
+                        <div class="timeline-description">Introduced AI-powered learning paths and mobile app. Received EdTech Innovation Award and reached 25,000+ students.</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-title">Global Expansion</div>
+                        <div class="timeline-description">Reached 50,000+ students worldwide. Launched enterprise programs and advanced analytics. Now offering 200+ courses across multiple domains.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <div class="section">
+                <h2 class="section-title">Meet Our Team</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-avatar">👨‍💼</div>
+                        <div class="team-name">Dr. Sarah Johnson</div>
+                        <div class="team-role">Chief Executive Officer</div>
+                        <div class="team-bio">Educational technology pioneer with 15+ years of experience in online learning platforms and curriculum development.</div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="team-avatar">👨‍💻</div>
+                        <div class="team-name">Michael Chen</div>
+                        <div class="team-role">Chief Technology Officer</div>
+                        <div class="team-bio">Full-stack developer and architect specializing in scalable learning management systems and educational technology innovation.</div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="team-avatar">👩‍🏫</div>
+                        <div class="team-name">Dr. Emily Rodriguez</div>
+                        <div class="team-role">Head of Curriculum</div>
+                        <div class="team-bio">Former university professor with expertise in instructional design and creating industry-aligned educational content.</div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="team-avatar">👨‍🎨</div>
+                        <div class="team-name">David Kim</div>
+                        <div class="team-role">UX/UI Design Lead</div>
+                        <div class="team-bio">Award-winning designer focused on creating intuitive and engaging user experiences for educational platforms.</div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="team-avatar">👩‍💼</div>
+                        <div class="team-name">Lisa Thompson</div>
+                        <div class="team-role">Community Manager</div>
+                        <div class="team-bio">Community building expert dedicated to fostering collaborative learning environments and student success.</div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="team-avatar">👨‍🔬</div>
+                        <div class="team-name">Prof. James Wilson</div>
+                        <div class="team-role">Head of Research</div>
+                        <div class="team-bio">Educational researcher specializing in learning analytics and adaptive learning technologies for improved student outcomes.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="section">
+                <div class="contact-section">
+                    <h2 style="color: #667eea; margin-bottom: 2rem;">Get in Touch</h2>
+                    <p style="color: #666; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                        Have questions about our platform or want to partner with us? We'd love to hear from you. Our team is here to help and support your learning journey.
+                    </p>
+                    
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value">
+                                <a href="mailto:info@eduhub.com">info@eduhub.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div class="contact-label">Phone</div>
+                            <div class="contact-value">
+                                <a href="tel:+15551234567">+1 (555) 123-4567</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-label">Address</div>
+                            <div class="contact-value">
+                                123 Learning Street<br>
+                                Education City, EC 12345<br>
+                                United States
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">💬</div>
+                            <div class="contact-label">Support</div>
+                            <div class="contact-value">
+                                <a href="mailto:support@eduhub.com">support@eduhub.com</a><br>
+                                24/7 Live Chat Available
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <a href="#" class="btn btn-primary" onclick="showModal('contactModal')">Send us a Message</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Counter animation for statistics
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number[data-target]');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000; // 2 seconds
+                const increment = target / (duration / 16); // 60fps
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    counter.textContent = Math.floor(current).toLocaleString();
+                }, 16);
+            });
+        }
+
+        // Intersection Observer for counter animation
+        function initCounterAnimation() {
+            const statsSection = document.querySelector('.stats-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            if (statsSection) {
+                observer.observe(statsSection);
+            }
+        }
+
+        // Modal functionality placeholder
+        function showModal(modalId) {
+            if (modalId === 'contactModal') {
+                alert('Contact form would open here. In a real implementation, this would show a contact form modal.');
+            } else {
+                alert('Login/Register functionality would be implemented here');
+            }
+        }
+
+        // Smooth scrolling for internal links
+        function initSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Add hover effects to cards
+        function initCardEffects() {
+            const cards = document.querySelectorAll('.card, .team-member, .contact-item');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        }
+
+        // Initialize all functions
+        function initAll() {
+            initNavbar();
+            initModal();
+            initCounterAnimation();
+            initSmoothScrolling();
+            initCardEffects();
+        }
+
+        // Initialize all functions
+        initAll();
+    </script>
+    
+    <!-- Include main.js for authentication state management -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

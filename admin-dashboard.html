@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EduHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --info-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+
+
+        .stats-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .stats-card.primary { background: var(--primary-gradient); }
+        .stats-card.secondary { background: var(--secondary-gradient); }
+        .stats-card.success { background: var(--success-gradient); }
+        .stats-card.warning { background: var(--warning-gradient); }
+        .stats-card.info { background: var(--info-gradient); }
+
+        .stats-card .card-body {
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .management-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 200px;
+        }
+
+        .management-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .nav-link {
+            border-radius: 10px;
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .welcome-card {
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: 20px;
+            border: none;
+        }
+
+        .chart-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .activity-item {
+            border-left: 4px solid transparent;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .activity-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .activity-item.success { border-left-color: #28a745; }
+        .activity-item.primary { border-left-color: #007bff; }
+        .activity-item.info { border-left-color: #17a2b8; }
+        .activity-item.warning { border-left-color: #ffc107; }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Include Admin Navbar -->
+    <div id="admin-navbar-container"></div>
+
+    <div class="container-fluid" style="margin-top: 80px;">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-12 p-4">
+                <!-- Welcome Header -->
+                <div class="card welcome-card mb-4">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h2 class="mb-1">Welcome back, <span id="adminName">Admin</span>!</h2>
+                                <p class="mb-0 opacity-75">Here's an overview of your EduHub platform.</p>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button class="btn btn-light btn-sm" onclick="refreshDashboard()">
+                                    <i class="fas fa-refresh me-1"></i> Refresh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="row mb-4">
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card stats-card primary" onclick="window.location.href='admin-users.html'">
+                            <div class="card-body text-center">
+                                <i class="fas fa-users fa-3x mb-3"></i>
+                                <h3 id="totalUsers">0</h3>
+                                <p class="mb-1">Total Users</p>
+                                <small class="opacity-75">
+                                    <span id="newUsersThisMonth">0</span> new this month
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card stats-card secondary" onclick="window.location.href='admin-courses.html'">
+                            <div class="card-body text-center">
+                                <i class="fas fa-book fa-3x mb-3"></i>
+                                <h3 id="totalCourses">0</h3>
+                                <p class="mb-1">Total Courses</p>
+                                <small class="opacity-75">
+                                    <span id="activeCourses">0</span> active courses
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card stats-card success" onclick="window.location.href='admin-enrollments.html'">
+                            <div class="card-body text-center">
+                                <i class="fas fa-graduation-cap fa-3x mb-3"></i>
+                                <h3 id="totalEnrollments">0</h3>
+                                <p class="mb-1">Total Enrollments</p>
+                                <small class="opacity-75">
+                                    <span id="newEnrollmentsThisWeek">0</span> this week
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <!-- Management Areas -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h4 class="mb-3">Management Areas</h4>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card management-card" onclick="window.location.href='admin-users.html'">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                                <i class="fas fa-users fa-4x text-primary mb-3"></i>
+                                <h5>User Management</h5>
+                                <p class="text-muted">Manage users, roles, and permissions</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card management-card" onclick="window.location.href='admin-courses.html'">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                                <i class="fas fa-book fa-4x text-success mb-3"></i>
+                                <h5>Course Management</h5>
+                                <p class="text-muted">Create, edit, and manage courses</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card management-card" onclick="window.location.href='admin-enrollments.html'">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                                <i class="fas fa-graduation-cap fa-4x text-info mb-3"></i>
+                                <h5>Enrollment Management</h5>
+                                <p class="text-muted">Track and manage student enrollments</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Charts Section -->
+                <div class="row mb-4">
+                    <div class="col-lg-8 mb-4">
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-chart-line me-2"></i>
+                                    Enrollment Trends (Last 30 Days)
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="enrollmentChart" height="100"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-4">
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-chart-pie me-2"></i>
+                                    User Distribution
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="userDistributionChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-clock me-2"></i>
+                                    Recent Activity
+                                </h5>
+                            </div>
+                            <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                                <div id="recentActivityFeed">
+                                    <!-- Recent activity will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Load admin navbar component
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('components/admin-navbar.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('admin-navbar-container').innerHTML = html;
+                    // Set page data attribute for active highlighting
+                    document.body.setAttribute('data-page', 'dashboard');
+                })
+                .catch(error => console.error('Error loading navbar:', error));
+        });
+    </script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

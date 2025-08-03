@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduHub - Digital Learning Platform</title>
+    <style>
+        /* External CSS Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #667eea;
+        }
+
+        .nav-menu a.active {
+            color: #667eea;
+        }
+
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #667eea;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Main Content */
+        .container {
+           
+            margin: 0 auto;
+        }
+
+        .content-section {
+            display: none;
+
+            padding: 6rem 0;
+            background: rgba(255, 255, 255, 0.95);
+
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input, 
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e1e1e1;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Dashboard */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Course specific styles */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .category-filters {
+            margin-bottom: 2rem;
+        }
+
+        .category-btn {
+            transition: all 0.3s;
+        }
+
+        .category-btn.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .course-card.hidden {
+            display: none;
+        }
+
+        .learning-paths {
+            margin-top: 3rem;
+        }
+
+        .path-card {
+            transition: transform 0.3s;
+        }
+
+        .path-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-filters {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .path-grid {
+                grid-template-columns: 1fr;
+            }
+        }d:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .category-filters {
+            margin-bottom: 2rem;
+        }
+
+        .category-btn {
+            transition: all 0.3s;
+        }
+
+        .category-btn.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .course-card.hidden {
+            display: none;
+        }
+
+        .learning-paths {
+            margin-top: 3rem;
+        }
+
+        .path-card {
+            transition: transform 0.3s;
+        }
+
+        .path-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #28a745;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question {
+            background: white;
+            padding: 2rem;
+            margin: 1rem 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .question h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .question label {
+            display: block;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .question label:hover {
+            background: #f8f9fa;
+        }
+
+        .forum-post {
+            background: white;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .forum-post h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .forum-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+     <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">EduHub</a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="about.html" >About</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <!-- Logged out state -->
+                <div id="loggedOutButtons">
+                    <a href="login.html" class="btn btn-secondary">Login</a>
+                    <a href="register.html" class="btn btn-primary">Register</a>
+                </div>
+                <!-- Logged in state -->
+                <div id="loggedInButtons" style="display: none;">
+                    <span class="user-greeting">Welcome, <span class="user-name"></span>!</span>
+                    <a href="admin.html" class="btn btn-secondary" id="adminBtn" style="display: none;">Admin</a>
+                    <button class="btn btn-primary logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="content-section active">
+            <div class="hero">
+                <h1>Welcome to EduHub</h1>
+                <p>Your Gateway to Digital Learning Excellence</p>
+                <a href="/courses.html" class="btn btn-secondary" onclick="showSection('courses')">Explore Courses</a>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🎓 Interactive Learning</h3>
+                    <p>Engage with multimedia-based education featuring quizzes, simulations, and hands-on coding exercises designed for real-world application.</p>
+                </div>
+                <div class="card">
+                    <h3>💬 Community Forum</h3>
+                    <p>Connect with fellow learners, share knowledge, and get help from our vibrant community of students and industry experts.</p>
+                </div>
+                <div class="card">
+                    <h3>📊 Progress Tracking</h3>
+                    <p>Monitor your learning journey with detailed analytics, certificates, and personalized recommendations for continuous improvement.</p>
+                </div>
+                <div class="card">
+                    <h3>🔧 Industry Skills</h3>
+                    <p>Learn cutting-edge technical skills from industry professionals and stay ahead in your career with practical, job-ready knowledge.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="content-section">
+            <div style="padding: 2rem;">
+                <div class="hero" style="margin-bottom: 3rem;">
+                    <h1>Our Course Catalog</h1>
+                    <p>Discover industry-relevant courses designed to advance your career</p>
+                </div>
+
+                <!-- Course Categories -->
+                <div class="course-categories" style="margin-bottom: 3rem;">
+                    <h3 style="text-align: center; margin-bottom: 2rem; color: #667eea;">Browse by Category</h3>
+                    <div class="category-filters" style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                        <button class="btn btn-secondary category-btn active" onclick="filterCourses('all')">All Courses</button>
+                        <button class="btn btn-secondary category-btn" onclick="filterCourses('web')">Web Development</button>
+                        <button class="btn btn-secondary category-btn" onclick="filterCourses('mobile')">Mobile Development</button>
+                        <button class="btn btn-secondary category-btn" onclick="filterCourses('data')">Data Science</button>
+                        <button class="btn btn-secondary category-btn" onclick="filterCourses('design')">UI/UX Design</button>
+                    </div>
+                </div>
+
+                <!-- Course Grid -->
+                <div class="courses-grid" id="coursesGrid">
+                    <!-- Web Development Courses -->
+                    <div class="course-card web" data-category="web">
+                        <div class="course-image" style="height: 200px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 10px 10px 0 0; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                            🌐
+                        </div>
+                        <div class="course-content" style="padding: 1.5rem;">
+                            <div class="course-badge" style="background: #667eea; color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; display: inline-block; margin-bottom: 1rem;">Beginner to Advanced</div>
+                            <h3 style="color: #667eea; margin-bottom: 1rem;">Complete Web Development Bootcamp</h3>
+                            <p style="color: #666; margin-bottom: 1rem;">Master modern web development from HTML5 and CSS3 to advanced JavaScript frameworks like React and Node.js. Build real-world projects with database integration.</p>
+                            
+                            <div class="course-details" style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span><strong>Duration:</strong> 12 weeks</span>
+                                    <span><strong>Students:</strong> 1,234</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span><strong>Rating:</strong> ⭐⭐⭐⭐⭐ (4.8)</span>
+                                    <span><strong>Price:</strong> $299</span>
+                                </div>
+                            </div>
+
+                            <div class="course-topics" style="margin-bottom: 1.5rem;">
+                                <h4 style="margin-bottom: 0.5rem; color: #333;">What you'll learn:</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ HTML5 semantic elements and best practices</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Advanced CSS3 with Flexbox and Grid</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Modern JavaScript and ES6+ features</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ React.js for building dynamic UIs</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Node.js and Express for backend development</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Database design and SQL operations</li>
+                                </ul>
+                            </div>
+
+                            <div style="display: flex; gap: 1rem;">
+                                <button class="btn btn-primary" onclick="enrollCourse('Complete Web Development Bootcamp')" style="flex: 1;">Enroll Now</button>
+                                <button class="btn btn-secondary" onclick="viewCourseDetails('web-dev')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Database Design Course -->
+                    <div class="course-card data" data-category="data">
+                        <div class="course-image" style="height: 200px; background: linear-gradient(135deg, #11998e, #38ef7d); border-radius: 10px 10px 0 0; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                            🗃️
+                        </div>
+                        <div class="course-content" style="padding: 1.5rem;">
+                            <div class="course-badge" style="background: #11998e; color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; display: inline-block; margin-bottom: 1rem;">Intermediate</div>
+                            <h3 style="color: #11998e; margin-bottom: 1rem;">Advanced Database Design & Management</h3>
+                            <p style="color: #666; margin-bottom: 1rem;">Learn professional database design principles, advanced SQL queries, performance optimization, and modern database technologies including NoSQL solutions.</p>
+                            
+                            <div class="course-details" style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span><strong>Duration:</strong> 8 weeks</span>
+                                    <span><strong>Students:</strong> 856</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span><strong>Rating:</strong> ⭐⭐⭐⭐⭐ (4.9)</span>
+                                    <span><strong>Price:</strong> $199</span>
+                                </div>
+                            </div>
+
+                            <div class="course-topics" style="margin-bottom: 1.5rem;">
+                                <h4 style="margin-bottom: 0.5rem; color: #333;">What you'll learn:</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Entity Relationship Modeling</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Advanced SQL queries and optimization</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Database normalization techniques</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Performance tuning and indexing</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ NoSQL databases (MongoDB, Redis)</li>
+                                </ul>
+                            </div>
+
+                            <div style="display: flex; gap: 1rem;">
+                                <button class="btn btn-primary" onclick="enrollCourse('Advanced Database Design & Management')" style="flex: 1;">Enroll Now</button>
+                                <button class="btn btn-secondary" onclick="viewCourseDetails('database')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile App Development Course -->
+                    <div class="course-card mobile" data-category="mobile">
+                        <div class="course-image" style="height: 200px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 10px 10px 0 0; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                            📱
+                        </div>
+                        <div class="course-content" style="padding: 1.5rem;">
+                            <div class="course-badge" style="background: #fd79a8; color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; display: inline-block; margin-bottom: 1rem;">Advanced</div>
+                            <h3 style="color: #667eea; margin-bottom: 1rem;">React Native Mobile Development</h3>
+                            <p style="color: #666; margin-bottom: 1rem;">Build native iOS and Android applications using React Native. Learn to create cross-platform mobile apps with native performance and user experience.</p>
+                            
+                            <div class="course-details" style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span><strong>Duration:</strong> 16 weeks</span>
+                                    <span><strong>Students:</strong> 642</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span><strong>Rating:</strong> ⭐⭐⭐⭐⭐ (4.7)</span>
+                                    <span><strong>Price:</strong> $399</span>
+                                </div>
+                            </div>
+
+                            <div class="course-topics" style="margin-bottom: 1.5rem;">
+                                <h4 style="margin-bottom: 0.5rem; color: #333;">What you'll learn:</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ React Native fundamentals</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Navigation and state management</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Native device features integration</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ App store deployment</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Performance optimization</li>
+                                </ul>
+                            </div>
+
+                            <div style="display: flex; gap: 1rem;">
+                                <button class="btn btn-primary" onclick="enrollCourse('React Native Mobile Development')" style="flex: 1;">Enroll Now</button>
+                                <button class="btn btn-secondary" onclick="viewCourseDetails('mobile')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UI/UX Design Course -->
+                    <div class="course-card design" data-category="design">
+                        <div class="course-image" style="height: 200px; background: linear-gradient(135deg, #fd79a8, #fdcb6e); border-radius: 10px 10px 0 0; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                            🎨
+                        </div>
+                        <div class="course-content" style="padding: 1.5rem;">
+                            <div class="course-badge" style="background: #fd79a8; color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; display: inline-block; margin-bottom: 1rem;">Beginner</div>
+                            <h3 style="color: #fd79a8; margin-bottom: 1rem;">UI/UX Design Fundamentals</h3>
+                            <p style="color: #666; margin-bottom: 1rem;">Master the principles of user interface and user experience design. Learn design thinking, prototyping, and create stunning user-centered designs.</p>
+                            
+                            <div class="course-details" style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span><strong>Duration:</strong> 10 weeks</span>
+                                    <span><strong>Students:</strong> 923</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span><strong>Rating:</strong> ⭐⭐⭐⭐⭐ (4.8)</span>
+                                    <span><strong>Price:</strong> $249</span>
+                                </div>
+                            </div>
+
+                            <div class="course-topics" style="margin-bottom: 1.5rem;">
+                                <h4 style="margin-bottom: 0.5rem; color: #333;">What you'll learn:</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Design thinking methodology</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ User research and personas</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Wireframing and prototyping</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Visual design principles</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Figma and Adobe XD</li>
+                                </ul>
+                            </div>
+
+                            <div style="display: flex; gap: 1rem;">
+                                <button class="btn btn-primary" onclick="enrollCourse('UI/UX Design Fundamentals')" style="flex: 1;">Enroll Now</button>
+                                <button class="btn btn-secondary" onclick="viewCourseDetails('design')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Science Course -->
+                    <div class="course-card data" data-category="data">
+                        <div class="course-image" style="height: 200px; background: linear-gradient(135deg, #74b9ff, #0984e3); border-radius: 10px 10px 0 0; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                            📊
+                        </div>
+                        <div class="course-content" style="padding: 1.5rem;">
+                            <div class="course-badge" style="background: #74b9ff; color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; display: inline-block; margin-bottom: 1rem;">Intermediate</div>
+                            <h3 style="color: #74b9ff; margin-bottom: 1rem;">Data Science with Python</h3>
+                            <p style="color: #666; margin-bottom: 1rem;">Learn data analysis, visualization, and machine learning using Python. Master pandas, NumPy, matplotlib, and scikit-learn for real-world data projects.</p>
+                            
+                            <div class="course-details" style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span><strong>Duration:</strong> 14 weeks</span>
+                                    <span><strong>Students:</strong> 1,567</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span><strong>Rating:</strong> ⭐⭐⭐⭐⭐ (4.9)</span>
+                                    <span><strong>Price:</strong> $349</span>
+                                </div>
+                            </div>
+
+                            <div class="course-topics" style="margin-bottom: 1.5rem;">
+                                <h4 style="margin-bottom: 0.5rem; color: #333;">What you'll learn:</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Python programming for data science</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Data manipulation with pandas</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Data visualization with matplotlib/seaborn</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Machine learning algorithms</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Statistical analysis and modeling</li>
+                                </ul>
+                            </div>
+
+                            <div style="display: flex; gap: 1rem;">
+                                <button class="btn btn-primary" onclick="enrollCourse('Data Science with Python')" style="flex: 1;">Enroll Now</button>
+                                <button class="btn btn-secondary" onclick="viewCourseDetails('data-science')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Full Stack Development Course -->
+                    <div class="course-card web" data-category="web">
+                        <div class="course-image" style="height: 200px; background: linear-gradient(135deg, #00b894, #00cec9); border-radius: 10px 10px 0 0; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                            💻
+                        </div>
+                        <div class="course-content" style="padding: 1.5rem;">
+                            <div class="course-badge" style="background: #00b894; color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; display: inline-block; margin-bottom: 1rem;">Advanced</div>
+                            <h3 style="color: #00b894; margin-bottom: 1rem;">Full Stack JavaScript Development</h3>
+                            <p style="color: #666; margin-bottom: 1rem;">Become a complete full-stack developer using the MERN stack (MongoDB, Express, React, Node.js). Build and deploy production-ready web applications.</p>
+                            
+                            <div class="course-details" style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span><strong>Duration:</strong> 20 weeks</span>
+                                    <span><strong>Students:</strong> 789</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span><strong>Rating:</strong> ⭐⭐⭐⭐⭐ (4.8)</span>
+                                    <span><strong>Price:</strong> $499</span>
+                                </div>
+                            </div>
+
+                            <div class="course-topics" style="margin-bottom: 1.5rem;">
+                                <h4 style="margin-bottom: 0.5rem; color: #333;">What you'll learn:</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ MERN stack development</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ RESTful API design and development</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Authentication and security</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Cloud deployment (AWS, Heroku)</li>
+                                    <li style="margin: 0.3rem 0; color: #666;">✓ Testing and DevOps basics</li>
+                                </ul>
+                            </div>
+
+                            <div style="display: flex; gap: 1rem;">
+                                <button class="btn btn-primary" onclick="enrollCourse('Full Stack JavaScript Development')" style="flex: 1;">Enroll Now</button>
+                                <button class="btn btn-secondary" onclick="viewCourseDetails('fullstack')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Learning Path Section -->
+                <div class="learning-paths" style="margin-top: 4rem;">
+                    <h3 style="text-align: center; margin-bottom: 2rem; color: #667eea;">Recommended Learning Paths</h3>
+                    <div class="path-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+                        <div class="path-card" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 2rem; border-radius: 15px;">
+                            <h4 style="margin-bottom: 1rem;">Frontend Developer Path</h4>
+                            <p style="margin-bottom: 1.5rem;">Start with UI/UX Design → Complete Web Development → React Native Mobile Development</p>
+                            <div style="font-size: 0.9rem; opacity: 0.9;">
+                                <p>Duration: 38 weeks | Total Investment: $947</p>
+                            </div>
+                        </div>
+                        
+                        <div class="path-card" style="background: linear-gradient(135deg, #00b894, #00cec9); color: white; padding: 2rem; border-radius: 15px;">
+                            <h4 style="margin-bottom: 1rem;">Full Stack Developer Path</h4>
+                            <p style="margin-bottom: 1.5rem;">Complete Web Development → Database Design → Full Stack JavaScript Development</p>
+                            <div style="font-size: 0.9rem; opacity: 0.9;">
+                                <p>Duration: 40 weeks | Total Investment: $997</p>
+                            </div>
+                        </div>
+                        
+                        <div class="path-card" style="background: linear-gradient(135deg, #74b9ff, #0984e3); color: white; padding: 2rem; border-radius: 15px;">
+                            <h4 style="margin-bottom: 1rem;">Data Scientist Path</h4>
+                            <p style="margin-bottom: 1.5rem;">Database Design → Data Science with Python → Advanced Analytics (Coming Soon)</p>
+                            <div style="font-size: 0.9rem; opacity: 0.9;">
+                                <p>Duration: 22 weeks | Total Investment: $548</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="content-section">
+            <div style="padding: 2rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #667eea;">Interactive Quiz</h2>
+                <div class="quiz-container">
+                    <div class="question">
+                        <h4>1. What does HTML stand for?</h4>
+                        <label><input type="radio" name="q1" value="a"> Hyper Text Markup Language</label>
+                        <label><input type="radio" name="q1" value="b"> High Tech Modern Language</label>
+                        <label><input type="radio" name="q1" value="c"> Home Tool Markup Language</label>
+                        <label><input type="radio" name="q1" value="d"> Hyperlink and Text Markup Language</label>
+                    </div>
+                    
+                    <div class="question">
+                        <h4>2. Which CSS property is used for changing text color?</h4>
+                        <label><input type="radio" name="q2" value="a"> text-color</label>
+                        <label><input type="radio" name="q2" value="b"> font-color</label>
+                        <label><input type="radio" name="q2" value="c"> color</label>
+                        <label><input type="radio" name="q2" value="d"> text-style</label>
+                    </div>
+                    
+                    <div class="question">
+                        <h4>3. What is the correct way to create a function in JavaScript?</h4>
+                        <label><input type="radio" name="q3" value="a"> function = myFunction() {}</label>
+                        <label><input type="radio" name="q3" value="b"> function myFunction() {}</label>
+                        <label><input type="radio" name="q3" value="c"> create myFunction() {}</label>
+                        <label><input type="radio" name="q3" value="d"> def myFunction() {}</label>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="submitQuiz()">Submit Quiz</button>
+                    <div id="quizResult" style="margin-top: 1rem;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Forum Section -->
+        <section id="forum" class="content-section">
+            <div style="padding: 2rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #667eea;">Community Forum</h2>
+                
+                <div class="form-container" style="margin-bottom: 2rem;">
+                    <h3>Start a Discussion</h3>
+                    <form onsubmit="addForumPost(event)">
+                        <div class="form-group">
+                            <label>Title:</label>
+                            <input type="text" id="forumTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Message:</label>
+                            <textarea id="forumMessage" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Post Message</button>
+                    </form>
+                </div>
+
+                <div id="forumPosts">
+                    <div class="forum-post">
+                        <h4>Welcome to EduHub Forum!</h4>
+                        <div class="forum-meta">Posted by Admin • 2 days ago</div>
+                        <p>Welcome to our learning community! Feel free to ask questions, share resources, and help fellow learners. Let's build knowledge together!</p>
+                    </div>
+                    
+                    <div class="forum-post">
+                        <h4>Best Practices for Web Development</h4>
+                        <div class="forum-meta">Posted by Student • 1 day ago</div>
+                        <p>I'm looking for advice on modern web development practices. What frameworks and tools would you recommend for a beginner?</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="content-section">
+            <div style="padding: 2rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #667eea;">About EduHub</h2>
+                <div class="card">
+                    <h3>Our Mission</h3>
+                    <p>EduHub aims to transform online education by combining traditional teaching methods with real-world skills. We focus on quality, innovation, and accessibility to help learners succeed in their careers.</p>
+                    
+                    <h3 style="margin-top: 2rem;">Key Features</h3>
+                    <ul style="margin: 1rem 0; padding-left: 2rem;">
+                        <li>Multimedia-based interactive education</li>
+                        <li>Learn from anywhere, anytime</li>
+                        <li>Industry-ready technical skills</li>
+                        <li>Strong student-teacher-industry community</li>
+                        <li>Progress tracking and certifications</li>
+                        <li>Smart assessments and collaboration tools</li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 2rem;">Contact Information</h3>
+                    <p><strong>Email:</strong> info@eduhub.com</p>
+                    <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                    <p><strong>Address:</strong> 123 Learning Street, Education City, EC 12345</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Section -->
+        <section id="admin" class="content-section">
+            <div style="padding: 2rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #667eea;">Admin Dashboard</h2>
+                
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalUsers">0</div>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <div id="totalCourses">6</div>
+                        <p>Total Courses</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="activeEnrollments">0</div>
+                        <p>Active Enrollments</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="forumPostsCount">2</div>
+                        <p>Forum Posts</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h3>User Management</h3>
+                    <table id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Registration Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td>1</td>
+                                <td>Admin User</td>
+                                <td>admin@eduhub.com</td>
+                                <td>2024-01-01</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="editUser(1)">Edit</button>
+                                    <button class="btn btn-primary" onclick="deleteUser(1)">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <h3>Course Enrollments</h3>
+                    <table id="enrollmentsTable">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Course</th>
+                                <th>Enrollment Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="enrollmentsTableBody">
+                            <!-- Enrollments will be added dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login to EduHub</h2>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Register for EduHub</h2>
+            <form onsubmit="register(event)">
+                <div class="form-group">
+                    <label>Full Name:</label>
+                    <input type="text" id="registerName" required>
+                    <div class="error" id="nameError"></div>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="registerEmail" required>
+                    <div class="error" id="emailError"></div>
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" id="registerPassword" required minlength="6">
+                    <div class="error" id="passwordError"></div>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password:</label>
+                    <input type="password" id="confirmPassword" required>
+                    <div class="error" id="confirmPasswordError"></div>
+                </div>
+                <div class="form-group">
+                    <label>User Type:</label>
+                    <select id="userType" required>
+                        <option value="">Select User Type</option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/courses.js"></script>
+</body>
+</html>

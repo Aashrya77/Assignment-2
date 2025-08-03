@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Test - EduHub</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .navbar { background: #f8f9fa; padding: 15px; margin: 20px 0; border-radius: 5px; }
+        .auth-buttons { display: flex; gap: 10px; align-items: center; }
+        .btn { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+        .user-greeting { color: #28a745; font-weight: bold; }
+        .debug { background: #e9ecef; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .status { padding: 10px; margin: 5px 0; border-radius: 3px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        button { margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Navigation Authentication Test</h1>
+    
+    <!-- Test Navigation -->
+    <div class="navbar">
+        <h3>Test Navigation Bar</h3>
+        <div class="auth-buttons" id="authButtons">
+            <!-- Logged out state -->
+            <div id="loggedOutButtons">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <a href="register.html" class="btn btn-primary">Register</a>
+            </div>
+            <!-- Logged in state -->
+            <div id="loggedInButtons" style="display: none;">
+                <span class="user-greeting">Welcome, <span class="user-name"></span>!</span>
+                <a href="admin.html" class="btn btn-secondary" id="adminBtn" style="display: none;">Admin</a>
+                <button class="btn btn-primary logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Debug Info -->
+    <div class="debug">
+        <h3>Debug Information</h3>
+        <div id="debugInfo"></div>
+        <button onclick="updateNav()">Update Navigation</button>
+        <button onclick="testLogin()">Test Login</button>
+        <button onclick="clearAuth()">Clear Auth</button>
+        <button onclick="showStorage()">Show Storage</button>
+    </div>
+    
+    <div id="results"></div>
+    
+    <script src="js/auth.js"></script>
+    <script>
+        function updateNav() {
+            console.log('Updating navigation...');
+            const results = document.getElementById('results');
+            
+            try {
+                // Check if AuthManager exists
+                if (typeof AuthManager === 'undefined') {
+                    results.innerHTML = '<div class="status error">AuthManager not found!</div>';
+                    return;
+                }
+                
+                const user = AuthManager.getCurrentUser();
+                const isAuth = AuthManager.isAuthenticated();
+                
+                const loggedOutButtons = document.getElementById('loggedOutButtons');
+                const loggedInButtons = document.getElementById('loggedInButtons');
+                const adminBtn = document.getElementById('adminBtn');
+                const userNameEl = document.querySelector('.user-name');
+                
+                console.log('User:', user);
+                console.log('Is authenticated:', isAuth);
+                
+                if (user && user.name) {
+                    // User is logged in
+                    loggedOutButtons.style.display = 'none';
+                    loggedInButtons.style.display = 'flex';
+                    loggedInButtons.style.alignItems = 'center';
+                    loggedInButtons.style.gap = '1rem';
+                    
+                    if (userNameEl) {
+                        userNameEl.textContent = user.name;
+                    }
+                    
+                    if (adminBtn && user.type === 'Admin') {
+                        adminBtn.style.display = 'inline-block';
+                    }
+                    
+                    results.innerHTML = `<div class="status success">Navigation updated for logged in user: ${user.name}</div>`;
+                } else {
+                    // User is not logged in
+                    loggedOutButtons.style.display = 'flex';
+                    loggedInButtons.style.display = 'none';
+                    if (adminBtn) {
+                        adminBtn.style.display = 'none';
+                    }
+                    
+                    results.innerHTML = '<div class="status error">Navigation updated for logged out user</div>';
+                }
+            } catch (error) {
+                results.innerHTML = `<div class="status error">Error: ${error.message}</div>`;
+                console.error('Navigation update error:', error);
+            }
+        }
+        
+        async function testLogin() {
+            const results = document.getElementById('results');
+            results.innerHTML = '<div class="status">Testing login...</div>';
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: 'admin@eduhub.com',
+                        password: 'admin123'
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    localStorage.setItem('authToken', result.token);
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('userEmail', result.user.email);
+                    localStorage.setItem('userName', result.user.name);
+                    localStorage.setItem('userType', result.user.userType);
+                    
+                    results.innerHTML = '<div class="status success">Login successful!</div>';
+                    updateNav();
+                } else {
+                    results.innerHTML = `<div class="status error">Login failed: ${result.message}</div>`;
+                }
+            } catch (error) {
+                results.innerHTML = `<div class="status error">Login error: ${error.message}</div>`;
+            }
+        }
+        
+        function clearAuth() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userType');
+            document.getElementById('results').innerHTML = '<div class="status">Auth data cleared</div>';
+            updateNav();
+        }
+        
+        function logout() {
+            clearAuth();
+        }
+        
+        function showStorage() {
+            const keys = ['authToken', 'isLoggedIn', 'userEmail', 'userName', 'userType'];
+            let info = '<h4>LocalStorage Contents:</h4>';
+            keys.forEach(key => {
+                const value = localStorage.getItem(key);
+                info += `<strong>${key}:</strong> ${value || 'null'}<br>`;
+            });
+            document.getElementById('debugInfo').innerHTML = info;
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded, initializing...');
+            setTimeout(() => {
+                updateNav();
+                showStorage();
+            }, 100);
+        });
+    </script>
+</body>
+</html>

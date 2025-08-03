@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Authentication</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .debug-info { background: #f5f5f5; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .status { padding: 10px; margin: 5px 0; border-radius: 3px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Authentication Debug Page</h1>
+    
+    <div class="debug-info">
+        <h3>Current Authentication State:</h3>
+        <div id="authStatus"></div>
+    </div>
+    
+    <div class="debug-info">
+        <h3>LocalStorage Contents:</h3>
+        <div id="storageContents"></div>
+    </div>
+    
+    <div class="debug-info">
+        <h3>Test Actions:</h3>
+        <button onclick="testLogin()">Test Login (admin@eduhub.com)</button>
+        <button onclick="clearAuth()">Clear Auth Data</button>
+        <button onclick="refreshStatus()">Refresh Status</button>
+        <button onclick="testAPI()">Test API Connection</button>
+    </div>
+    
+    <div id="testResults"></div>
+    
+    <script src="js/auth.js"></script>
+    <script>
+        function refreshStatus() {
+            const authStatus = document.getElementById('authStatus');
+            const storageContents = document.getElementById('storageContents');
+            
+            // Check authentication state
+            const isAuth = AuthManager.isAuthenticated();
+            const user = AuthManager.getCurrentUser();
+            
+            authStatus.innerHTML = `
+                <div class="status ${isAuth ? 'success' : 'error'}">
+                    <strong>Authenticated:</strong> ${isAuth}<br>
+                    <strong>User:</strong> ${user ? JSON.stringify(user, null, 2) : 'None'}
+                </div>
+            `;
+            
+            // Show localStorage contents
+            const authKeys = ['authToken', 'isLoggedIn', 'userEmail', 'userName', 'userType'];
+            let storageInfo = '';
+            authKeys.forEach(key => {
+                const value = localStorage.getItem(key);
+                storageInfo += `<strong>${key}:</strong> ${value || 'null'}<br>`;
+            });
+            storageContents.innerHTML = storageInfo;
+        }
+        
+        async function testLogin() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<div class="status">Testing login...</div>';
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: 'admin@eduhub.com',
+                        password: 'admin123'
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Store auth data
+                    localStorage.setItem('authToken', result.token);
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('userEmail', result.user.email);
+                    localStorage.setItem('userName', result.user.name);
+                    localStorage.setItem('userType', result.user.userType);
+                    
+                    results.innerHTML = `<div class="status success">Login successful! Token: ${result.token.substring(0, 20)}...</div>`;
+                    refreshStatus();
+                } else {
+                    results.innerHTML = `<div class="status error">Login failed: ${result.message}</div>`;
+                }
+            } catch (error) {
+                results.innerHTML = `<div class="status error">Error: ${error.message}</div>`;
+            }
+        }
+        
+        function clearAuth() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userType');
+            document.getElementById('testResults').innerHTML = '<div class="status">Auth data cleared</div>';
+            refreshStatus();
+        }
+        
+        async function testAPI() {
+            const results = document.getElementById('testResults');
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/validate', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const result = await response.json();
+                results.innerHTML = `<div class="status ${result.isValid ? 'success' : 'error'}">API Test: ${JSON.stringify(result)}</div>`;
+            } catch (error) {
+                results.innerHTML = `<div class="status error">API Error: ${error.message}</div>`;
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', refreshStatus);
+    </script>
+</body>
+</html>
